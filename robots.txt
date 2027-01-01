@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://koreansumilim.github.io/holiday-planner-2027/sitemap.xml

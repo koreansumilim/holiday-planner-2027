@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF5EA">
+  <title>2027 공휴일·황금연휴 플래너 — 연차 1일이면 6일, 2일이면 9일 황금연휴 계산</title>
+  <meta name="description" content="2027년 법정 공휴일 24일(대체공휴일 7일)을 한눈에 보고, 연차 1·2·3일을 어디에 쓰면 가장 긴 황금연휴가 되는지 자동으로 계산해요. 보유 연차를 넣고 카드를 담으면 남은 연차와 총 휴가일수가 바로 바뀌는 무료 웹툴.">
+  <meta name="keywords" content="2027 공휴일, 2027 대체공휴일, 2027 황금연휴, 2027 연차, 2027 설날 연휴, 2027 추석 연휴, 연차 계산, 황금연휴 추천, 2027 달력, 노동절 공휴일, 제헌절 공휴일">
+  <meta name="author" content="2027 공휴일·황금연휴 플래너">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0">
+  <link rel="canonical" href="https://koreansumilim.github.io/holiday-planner-2027/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="2027 공휴일·황금연휴 플래너">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="2027 공휴일·황금연휴 플래너 — 연차 1일이면 6일, 2일이면 9일">
+  <meta property="og:description" content="2027년 공휴일 24일을 한눈에, 연차 N일을 어디에 쓸지 황금연휴 TOP 추천과 연차 배분 시뮬레이터로 계산해요.">
+  <meta property="og:url" content="https://koreansumilim.github.io/holiday-planner-2027/">
+  <meta property="og:image" content="https://koreansumilim.github.io/holiday-planner-2027/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2027 공휴일·황금연휴 플래너 — 연차 2일이면 9일 연휴">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027 공휴일·황금연휴 플래너 — 연차 1일이면 6일, 2일이면 9일">
+  <meta name="twitter:description" content="2027년 공휴일 24일 한눈에 보고, 연차를 어디에 쓸지 황금연휴 추천으로 계산해요.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/holiday-planner-2027/previews/og.png">
+  <meta name="twitter:image:alt" content="2027 공휴일·황금연휴 플래너">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F2B5B'/%3E%3Crect x='12' y='17' width='40' height='35' rx='8' fill='%23fff'/%3E%3Crect x='12' y='26' width='40' height='6' fill='%23FFE8E1'/%3E%3Crect x='21' y='10' width='5' height='12' rx='2.5' fill='%23E8543F'/%3E%3Crect x='38' y='10' width='5' height='12' rx='2.5' fill='%23E8543F'/%3E%3Ccircle cx='24' cy='38' r='3' fill='%23E8543F'/%3E%3Ccircle cx='33' cy='38' r='3' fill='%231F2B5B'/%3E%3Ccircle cx='42' cy='38' r='3' fill='%23E8543F'/%3E%3Ccircle cx='24' cy='46' r='3' fill='%231F2B5B'/%3E%3Ccircle cx='33' cy='46' r='3' fill='%23E8543F'/%3E%3C/svg%3E" type="image/svg+xml">
+  <script type="application/ld+json" id="app-jsonld">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 공휴일·황금연휴 플래너",
+    "url": "https://koreansumilim.github.io/holiday-planner-2027/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko",
+    "description": "2027년 법정 공휴일 24일과 대체공휴일 7일을 한눈에 보고, 연차 1일·2일·3일을 어디에 쓰면 가장 긴 연속 휴무가 되는지 계산하는 무료 웹툴. 보유 연차 배분 시뮬레이터와 12개월 달력 시각화를 지원해요.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "isAccessibleForFree": true,
+    "featureList": [
+      "2027년 법정 공휴일·대체공휴일 전체 목록과 월별 필터",
+      "연차 1~15일 예산별 황금연휴 TOP 추천 자동 계산",
+      "보유 연차 배분 시뮬레이터(남은 연차·확보 휴무·최장 연속)",
+      "12개월 달력에 공휴일·주말·선택 연차 시각화",
+      "공유 링크(?pick=...)와 텍스트 요약 복사"
+    ]
+  }
+  </script>
+  <script type="application/ld+json" id="faq-jsonld">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2027년 설날 연휴와 대체공휴일은 언제인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2027년 설날은 2월 7일(일)이고, 설 연휴는 전날인 2월 6일(토)부터 설날 다음 날인 2월 8일(월)까지 사흘입니다. 설날이 일요일과 겹쳐 2월 9일(화)이 대체공휴일로 지정됐어요. 그래서 토요일부터 화요일까지 나흘(2월 6일~9일)을 쉬게 됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2027년 추석 연휴는 언제이고 대체공휴일이 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2027년 추석은 9월 15일(수)이고, 연휴는 9월 14일(화)부터 9월 16일(목)까지 사흘입니다. 사흘 모두 평일이라 주말과 겹치지 않아 대체공휴일은 없어요. 앞의 9월 13일(월)과 뒤의 9월 17일(금)에 연차를 내면 주말을 포함해 9월 11일(토)~9월 19일(일) 9일이 됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2027년 공휴일은 모두 며칠인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "우주항공청이 발표한 2027년 월력요항 기준으로 관공서 공휴일은 모두 24일(대체공휴일 7일 포함)이고, 일요일 52일을 더하면 적색표기일은 76일입니다. 설날(2월 7일)·현충일(6월 6일)·광복절(8월 15일)·개천절(10월 3일)이 일요일과 겹쳐 실질적인 관공서 공휴일은 72일, 여기에 토요일 52일을 더한 주 5일제 근무자의 쉬는 날은 119일입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2027년에 새로 생긴 공휴일이 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. 2026년 4월 30일 「관공서의 공휴일에 관한 규정」 개정으로 노동절(5월 1일)과 제헌절(7월 17일)이 관공서 공휴일에 추가됐어요. 2027년에는 노동절이 5월 1일(토)이라 5월 3일(월)이, 제헌절이 7월 17일(토)이라 7월 19일(월)이 각각 대체공휴일입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2027년 대체공휴일은 며칠이며 언제인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "대체공휴일은 모두 7일로, 2월 9일(설날), 5월 3일(노동절), 7월 19일(제헌절), 8월 16일(광복절), 10월 4일(개천절), 10월 11일(한글날), 12월 27일(성탄절)입니다. 현충일(6월 6일)은 일요일이지만 대체공휴일 대상이 아니라 대체공휴일이 없어요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2027년에 선거일이나 임시공휴일이 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2027년에는 임기만료에 따른 선거가 없어 선거일 공휴일이 없습니다. 다음 국회의원선거는 2028년 4월 12일, 대통령선거와 전국동시지방선거는 2030년입니다. 임시공휴일은 정부가 수시로 지정하는 날이라 2027년 1월 1일 기준으로 확정된 날이 없고, 이 도구에도 반영하지 않았어요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "연차를 며칠 쓰면 가장 긴 황금연휴를 만들 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "연차 1일이면 추석 연휴에 9월 13일(월)을 더해 9월 11일(토)~9월 16일(목) 6일, 연차 2일이면 9월 13일(월)과 9월 17일(금)을 더해 9월 11일(토)~9월 19일(일) 9일, 연차 3일이면 9월 10일(금)까지 더해 9월 10일(금)~9월 19일(일) 10일이 가장 깁니다. 연차 4일이면 9월 9일(목)~9월 19일(일) 11일이 가장 길고, 10월 5일~8일에 연차를 내면 10월 2일(토)~10월 11일(월) 10일 연휴도 만들 수 있어요. 보유 연차에 맞춰 위의 황금연휴 TOP 추천에서 연차 일수를 바꿔 보세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "이 플래너의 연차 계산은 어떤 기준인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2027년 달력(1월 1일 금요일 시작)과 우주항공청 2027년 월력요항, 「관공서의 공휴일에 관한 규정」을 기준으로 토·일요일과 공휴일을 쉬는 날로 보고, 평일 중 쉬지 않는 날을 연차로 채웁니다. 주 5일제(월~금 근무)를 가정했으며, 회사마다 다른 근무 형태(교대 근무·격주 휴무 등), 반차·반반차, 하계휴가 등은 반영하지 않아요."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    :root{
+      --bg:#FBF5EA; --surface:#FFFFFF; --ink:#1B2550; --ink-2:#46507A; --muted:#7B8299;
+      --navy:#1F2B5B; --navy-2:#2B3B78; --line:#EADFCB; --line-2:#F1E9DA;
+      --coral:#E8543F; --coral-dark:#C43C2B; --coral-soft:#FFE8E1; --coral-ink:#A53322;
+      --green:#1E8E5E; --green-soft:#DDF3E4; --green-ink:#146B46;
+      --blue:#2F6FD6; --blue-soft:#E2ECFC;
+      --shadow:0 10px 30px rgba(31,43,91,.08);
+      --radius:22px;
+    }
+    html,body{margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      background:var(--bg); color:var(--ink); line-height:1.55; letter-spacing:-.02em;
+      -webkit-font-smoothing:antialiased; overflow-x:hidden;
+      word-break:keep-all;
+    }
+    button{font:inherit;color:inherit;letter-spacing:inherit}
+    b{font-weight:800}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    .hero{
+      background:radial-gradient(820px 380px at 88% -12%, #FFE1D3 0%, rgba(255,225,211,0) 62%),linear-gradient(180deg,#FFF8EC 0%,#FBF5EA 100%);
+      padding:26px 0 6px;
+    }
+    .hero-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .badge{display:inline-flex;align-items:center;gap:6px;background:var(--coral-soft);color:var(--coral-ink);font-weight:800;font-size:13px;border-radius:999px;padding:7px 13px;border:1px solid #FFD2C6}
+    .badge--ghost{background:#fff;color:var(--ink-2);border-color:var(--line)}
+    .hero-grid{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    h1{font-size:42px;line-height:1.14;font-weight:800;letter-spacing:-.045em;margin:0 0 12px;color:var(--navy)}
+    h1 em{font-style:normal;color:var(--coral)}
+    .lead{margin:0;font-size:17px;color:var(--ink-2);font-weight:500;max-width:34em}
+    .lead b{color:var(--navy);font-weight:800}
+    .hero-icon{flex:0 0 auto;width:104px;height:104px;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center}
+    .hero-icon svg{width:72px;height:72px}
+    .nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+    .nav a{text-decoration:none;color:var(--ink-2);font-weight:700;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px}
+    .nav a:hover{border-color:var(--navy);color:var(--navy)}
+    .stats{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:0;margin:20px 0 0}
+    .stats li{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:13px 14px;box-shadow:var(--shadow)}
+    .stats b{display:block;font-size:26px;line-height:1.15;color:var(--navy);letter-spacing:-.04em}
+    .stats b small{font-size:14px;font-weight:800;margin-left:1px}
+    .stats span{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+    .stats li:last-child b{color:var(--coral)}
+    main{padding-bottom:40px}
+    .sec{margin-top:38px;scroll-margin-top:14px}
+    .sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .sec-num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;padding:0 8px;border-radius:999px;background:var(--coral-soft);color:var(--coral-ink);font-weight:800;font-size:12.5px}
+    h2{font-size:25px;font-weight:800;letter-spacing:-.04em;margin:0;color:var(--navy)}
+    .sec-sub{margin:8px 0 0;color:var(--ink-2);font-size:15px}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-top:14px}
+    .hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+
+    /* ---------- 황금연휴 컨트롤 ---------- */
+    .ctrl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
+    .chips{display:flex;flex-wrap:wrap;gap:7px}
+    .chip{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:14px;color:var(--ink-2);cursor:pointer;line-height:1.3}
+    .chip:hover{border-color:var(--navy)}
+    .chip.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
+    .chip i{font-style:normal;font-weight:700;font-size:12px;opacity:.65;margin-left:3px}
+    .slider-box{display:flex;align-items:center;gap:10px;flex:1 1 260px;min-width:220px;max-width:420px}
+    .slider-box label{font-size:13.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+    .slider-box input[type=range]{flex:1;accent-color:var(--coral);height:28px;min-width:0}
+    .k-val{font-weight:800;color:var(--navy);font-size:15px;white-space:nowrap;min-width:70px;text-align:right}
+    .best-banner{margin-top:14px;background:linear-gradient(135deg,#1F2B5B 0%,#2C3D7C 100%);color:#fff;border-radius:18px;padding:15px 18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+    .best-banner .bb-lead{font-size:14.5px;font-weight:700;opacity:.86}
+    .best-banner .bb-big{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+    .best-banner .bb-big small{font-size:16px;font-weight:800;margin-left:2px}
+    .best-banner .bb-where{font-size:14px;font-weight:600;opacity:.94}
+    .best-banner .bb-where b{color:#FFD7A8}
+    #planList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px;align-items:start}
+    .plan{background:#FFFDF9;border:1.5px solid var(--line);border-radius:18px;padding:14px 15px 13px;display:flex;flex-direction:column;gap:9px;transition:border-color .15s,background .15s}
+    .plan.is-picked{border-color:var(--green);background:#F3FBF5}
+    .plan-head{display:flex;align-items:center;gap:8px}
+    .rank{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#F3ECDD;color:var(--ink-2);font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+    .rank--top{background:var(--coral);color:#fff}
+    .plan-name{font-size:15.5px;font-weight:800;margin:0;color:var(--navy);letter-spacing:-.03em;flex:1;min-width:0}
+    .tag-best{display:inline-block;font-size:11px;font-weight:800;background:var(--coral-soft);color:var(--coral-ink);border-radius:999px;padding:2px 7px;margin-left:4px;vertical-align:2px}
+    .pick-btn{flex:0 0 auto;appearance:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px 5px 8px;font-weight:800;font-size:13px;color:var(--ink-2);cursor:pointer}
+    .pick-btn:hover{border-color:var(--green);color:var(--green-ink)}
+    .pick-box{width:16px;height:16px;border-radius:5px;border:1.5px solid #C9BEAA;display:inline-flex;align-items:center;justify-content:center;background:#fff}
+    .pick-btn[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+    .pick-btn[aria-pressed=true] .pick-box{background:#fff;border-color:#fff;color:var(--green)}
+    .pick-btn[aria-pressed=true] .pick-box::after{content:"";width:8px;height:4px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg) translate(1px,-1px)}
+    .plan-body{display:flex;align-items:center;gap:12px}
+    .plan-total{flex:0 0 auto;display:flex;align-items:baseline;gap:2px;color:var(--navy);font-weight:800;line-height:1}
+    .plan-total b{font-size:36px;letter-spacing:-.05em}
+    .plan-total span{font-size:15px;font-weight:800;color:var(--ink-2)}
+    .plan.is-picked .plan-total b{color:var(--green-ink)}
+    .plan-meta{min-width:0;flex:1}
+    .plan-range{font-weight:800;font-size:15.5px;color:var(--ink);letter-spacing:-.02em}
+    .plan-leave{font-size:13px;color:var(--ink-2);margin-top:3px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+    .lchip{display:inline-block;background:var(--green-soft);color:var(--green-ink);font-weight:800;font-size:12px;border-radius:6px;padding:1px 6px}
+    .plan-alt{font-size:12.5px;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px;border-top:1px dashed var(--line);padding-top:8px}
+    .plan-alt .alt-lead{font-weight:700;color:var(--muted);white-space:nowrap}
+    .alt-btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer}
+    .alt-btn:hover{border-color:var(--navy);color:var(--navy)}
+    .more-row{display:flex;justify-content:center;margin-top:14px}
+    .btn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 15px;font-weight:800;font-size:14px;color:var(--ink);cursor:pointer}
+    .btn:hover{border-color:var(--navy)}
+    .btn--primary{background:var(--navy);border-color:var(--navy);color:#fff}
+    .btn--primary:hover{background:var(--navy-2)}
+    .btn--ghost{background:transparent;color:var(--ink-2);font-size:13px;padding:7px 12px}
+    #planCount{font-size:13px;color:var(--muted);margin:10px 0 0}
+
+    /* ---------- 시뮬레이터 ---------- */
+    .sim-grid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;align-items:start}
+    .sim-input label{display:block;font-size:13px;font-weight:800;color:var(--ink-2);margin-bottom:6px}
+    .num-field{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:14px;padding:6px 12px;background:#FFFDF9}
+    .num-field:focus-within{border-color:var(--navy)}
+    .num-field input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:24px;font-weight:800;color:var(--navy);width:100%;outline:none;padding:4px 0;letter-spacing:-.03em}
+    .num-field span{font-weight:800;color:var(--ink-2);font-size:15px}
+    .quick-allow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+    .quick-allow button{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer}
+    .quick-allow button.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .metric{background:#FFFDF9;border:1px solid var(--line);border-radius:14px;padding:10px 10px 9px}
+    .metric span{display:block;font-size:12px;color:var(--muted);font-weight:700}
+    .metric b{display:block;font-size:22px;line-height:1.2;color:var(--navy);letter-spacing:-.04em;white-space:nowrap}
+    .metric--hl{background:#1F2B5B;border-color:#1F2B5B}
+    .metric--hl span{color:rgba(255,255,255,.78)}
+    .metric--hl b{color:#fff}
+    .metric.is-over b{color:var(--coral)}
+    .warn{margin-top:12px;background:var(--coral-soft);border:1px solid #FFC9BC;color:var(--coral-ink);border-radius:12px;padding:10px 13px;font-size:13.5px;font-weight:700}
+    .picked{margin-top:16px;border-top:1px solid var(--line-2);padding-top:14px}
+    .picked-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .picked-head h3{font-size:15px;margin:0;font-weight:800;color:var(--navy)}
+    .picked-head h3 span{font-size:12.5px;color:var(--muted);font-weight:700;margin-left:4px}
+    #pickedList{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:7px}
+    .picked-item{display:flex;align-items:center;gap:10px;background:#F3FBF5;border:1px solid #C6E7D2;border-radius:12px;padding:8px 10px}
+    .picked-item .pi-main{flex:1;min-width:0;font-size:13.5px}
+    .picked-item .pi-main b{color:var(--green-ink)}
+    .picked-item .pi-main small{display:block;color:var(--ink-2);font-size:12px;margin-top:1px}
+    .x-btn{appearance:none;flex:0 0 auto;border:1px solid #C6E7D2;background:#fff;color:var(--green-ink);width:28px;height:28px;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;font-weight:700}
+    .x-btn:hover{border-color:var(--coral);color:var(--coral)}
+    .empty{font-size:13.5px;color:var(--muted);margin:9px 0 0}
+    .custom-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px;color:var(--ink-2)}
+    .cchip{display:inline-block;background:var(--blue-soft);color:#22539F;font-weight:800;font-size:12px;border-radius:6px;padding:1px 6px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+    .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#1B2550;color:#fff;font-size:13.5px;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(27,37,80,.3)}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    /* ---------- 공휴일 목록 ---------- */
+    .hlist{margin-top:14px}
+    .hmonth{font-size:12.5px;font-weight:800;color:var(--coral-ink);margin:14px 0 2px;letter-spacing:.02em}
+    .hrow{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px 12px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line-2)}
+    .hdate{display:flex;align-items:baseline;gap:4px}
+    .hdate b{font-size:20px;color:var(--navy);letter-spacing:-.04em}
+    .dow{font-size:12.5px;font-weight:800}
+    .dow--sun{color:var(--coral)} .dow--sat{color:var(--blue)} .dow--wk{color:var(--muted)}
+    .hmain{min-width:0}
+    .hname{font-weight:800;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .hbadge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;letter-spacing:-.01em}
+    .hb-sub{background:var(--coral);color:#fff}
+    .hb-national{background:#E7EBFA;color:var(--navy)}
+    .hb-legal{background:#F3ECDD;color:#6B5D3E}
+    .hmemo{font-size:12.5px;color:var(--muted);margin-top:1px}
+    .hspan{text-align:right;font-size:12.5px;font-weight:800;color:var(--navy);white-space:nowrap;line-height:1.3}
+    .hspan span{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+    .hempty{margin:16px 0 4px;color:var(--muted);font-size:14px;text-align:center;padding:18px 0}
+
+    /* ---------- 달력 ---------- */
+    .legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:12.5px;color:var(--ink-2);font-weight:700}
+    .legend span{display:inline-flex;align-items:center;gap:5px}
+    .sw{display:inline-block;width:14px;height:14px;border-radius:5px}
+    .sw-hol{background:var(--coral)}
+    .sw-sub{background:var(--coral);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+    .sw-leave{background:var(--green)}
+    .sw-custom{background:var(--blue)}
+    .sw-win{background:var(--green-soft)}
+    .cal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+    .month{background:#FFFDF9;border:1px solid var(--line);border-radius:16px;padding:10px 10px 12px}
+    .month-head{display:flex;align-items:baseline;gap:6px;padding:0 2px 6px}
+    .month-head b{font-size:16px;color:var(--navy);letter-spacing:-.03em}
+    .month-hols{font-size:10.5px;color:var(--coral-ink);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+    .dow-row{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:3px}
+    .dow-row span{text-align:center;font-size:10px;font-weight:800;color:var(--muted)}
+    .dow-row span:first-child{color:var(--coral)}
+    .dow-row span:last-child{color:var(--blue)}
+    .days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+    .day{height:30px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:12.5px;font-weight:700;border:0;background:transparent;color:var(--ink);padding:0;line-height:1}
+    button.day{cursor:pointer}
+    button.day:hover{background:#F3ECDD}
+    .day.out{visibility:hidden}
+    .day.sun{color:var(--coral)}
+    .day.sat{color:var(--blue)}
+    .day.inwin{background:var(--green-soft)}
+    .day.leave{background:var(--green);color:#fff}
+    .day.custom{background:var(--blue);color:#fff}
+    .day.hol{background:var(--coral);color:#fff}
+    .day.hol.sub{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+    .day.hol.today{outline:2.5px solid var(--navy);outline-offset:1px}
+    button.day.today{outline:2px solid var(--navy);outline-offset:-2px}
+    .cal-hint{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+    /* ---------- FAQ · 출처 ---------- */
+    .faq-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+    .faq-item{background:#FFFDF9;border:1px solid var(--line);border-radius:14px;padding:0}
+    .faq-item summary{cursor:pointer;list-style:none;font-weight:800;font-size:15px;color:var(--navy);padding:13px 15px;display:flex;gap:8px;align-items:flex-start;letter-spacing:-.03em}
+    .faq-item summary::-webkit-details-marker{display:none}
+    .faq-item summary::before{content:"Q";flex:0 0 auto;width:21px;height:21px;border-radius:7px;background:var(--coral-soft);color:var(--coral-ink);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+    .faq-item summary::after{content:"+";margin-left:auto;color:var(--muted);font-weight:700;font-size:17px;line-height:1.1}
+    .faq-item[open] summary::after{content:"−"}
+    .faq-a{display:flex;gap:8px;padding:0 15px 15px}
+    .faq-a .a-mark{flex:0 0 auto;width:21px;height:21px;border-radius:7px;background:#E7EBFA;color:var(--navy);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+    .faq-a p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.65}
+    .sources{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:9px}
+    .sources li{font-size:13px;color:var(--ink-2);line-height:1.5;padding-left:14px;position:relative}
+    .sources li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--coral)}
+    .sources a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+    .notes{margin:14px 0 0;padding:12px 14px;background:#FFFDF9;border:1px solid var(--line);border-radius:14px;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+    .notes b{color:var(--navy)}
+    footer{margin-top:34px;padding:20px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;text-align:center}
+
+    /* ---------- 모바일 고정 요약 ---------- */
+    .sticky-bar{display:none}
+    @media (max-width:980px){
+      .stats{grid-template-columns:repeat(3,1fr)}
+      .stats li:nth-child(4){grid-column:span 2}
+      .stats li:nth-child(5){grid-column:span 1}
+      #planList{grid-template-columns:1fr}
+      .cal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .sim-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:680px){
+      .wrap{padding:0 16px}
+      .hero{padding-top:20px}
+      h1{font-size:31px}
+      .lead{font-size:15px}
+      .hero-icon{width:72px;height:72px;border-radius:20px;margin-left:6px}
+      .hero-icon svg{width:52px;height:52px}
+      h2{font-size:21px}
+      .panel{padding:16px;border-radius:18px}
+      .stats{grid-template-columns:repeat(2,1fr);gap:8px}
+      .stats li{padding:11px 12px}
+      .stats li:nth-child(4){grid-column:span 1}
+      .stats li:nth-child(5){grid-column:span 2}
+      .stats b{font-size:22px}
+      .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .metric b{font-size:20px}
+      .best-banner{padding:13px 14px;gap:4px 8px}
+      .best-banner .bb-big{font-size:25px}
+      .plan{padding:12px 12px 11px}
+      .plan-total b{font-size:32px}
+      .plan-range{font-size:14.5px}
+      .cal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .month{padding:8px 6px 9px;border-radius:13px}
+      .month-head b{font-size:14px}
+      .month-hols{font-size:9.5px}
+      .day{height:27px;font-size:11px;border-radius:7px}
+      .dow-row span{font-size:9px}
+      .hrow{grid-template-columns:60px minmax(0,1fr) auto;gap:8px}
+      .hdate b{font-size:18px}
+      .hname{font-size:14px}
+      .hspan{font-size:11.5px}
+      body{padding-bottom:64px}
+      .sticky-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(31,43,91,.96);color:#fff;padding:9px 14px calc(9px + env(safe-area-inset-bottom));justify-content:space-around;gap:6px;font-size:12px;font-weight:700;backdrop-filter:blur(6px)}
+      .sticky-bar b{display:block;font-size:15px;font-weight:800;letter-spacing:-.03em;text-align:center}
+      .sticky-bar span{opacity:.82;text-align:center}
+      .sticky-bar .sb-hl{color:#FFD7A8}
+      .toast{bottom:76px}
+    }
+    @media (max-width:360px){
+      .cal-grid{grid-template-columns:1fr}
+    }
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="badge">무료 웹툴 · 우주항공청 2027년 월력요항 반영</span>
+      <span class="badge badge--ghost">기준일 2027.1.1 · 임시공휴일 미반영</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>2027 공휴일·<br><em>황금연휴</em> 플래너</h1>
+        <p class="lead">2027년 공휴일 <b>24일</b>을 한눈에 보고, <b>연차 N일</b>을 어디에 쓰면 <b>며칠 연속 쉴 수 있는지</b> 바로 계산해요.</p>
+      </div>
+      <div class="hero-icon" aria-hidden="true">
+        <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="14" width="56" height="50" rx="12" fill="#1F2B5B"/>
+          <rect x="8" y="14" width="56" height="16" rx="12" fill="#E8543F"/>
+          <rect x="8" y="22" width="56" height="8" fill="#E8543F"/>
+          <rect x="20" y="6" width="6" height="14" rx="3" fill="#1F2B5B"/>
+          <rect x="46" y="6" width="6" height="14" rx="3" fill="#1F2B5B"/>
+          <circle cx="24" cy="40" r="4" fill="#FFD7A8"/>
+          <circle cx="36" cy="40" r="4" fill="#fff"/>
+          <circle cx="48" cy="40" r="4" fill="#FFD7A8"/>
+          <circle cx="24" cy="52" r="4" fill="#fff"/>
+          <circle cx="36" cy="52" r="4" fill="#FFD7A8"/>
+          <circle cx="48" cy="52" r="4" fill="#fff" opacity=".55"/>
+        </svg>
+      </div>
+    </div>
+    <nav class="nav" aria-label="바로가기">
+      <a href="#golden">황금연휴 추천</a>
+      <a href="#sim">연차 배분</a>
+      <a href="#holidays">공휴일 목록</a>
+      <a href="#calendar">12개월 달력</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <ul class="stats" id="stats" aria-label="2027년 공휴일 요약">
+      <li><b>24<small>일</small></b><span>법정 공휴일 (대체 7일 포함)</span></li>
+      <li><b>7<small>일</small></b><span>대체공휴일</span></li>
+      <li><b>10<small>번</small></b><span>3일 이상 연휴</span></li>
+      <li><b>119<small>일</small></b><span>주 5일제 쉬는 날</span></li>
+      <li><b>4<small>일</small></b><span>최장 연휴 (설날 2/6~2/9)</span></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 01 황금연휴 TOP 추천 -->
+  <section class="sec" id="golden">
+    <div class="sec-head"><span class="sec-num">01</span><h2>황금연휴 TOP 추천</h2></div>
+    <p class="sec-sub">쓸 수 있는 연차 일수를 고르면, 공휴일·주말에 연차를 이어 붙여 가장 긴 연속 휴무를 찾아 드려요.</p>
+    <div class="panel">
+      <div class="ctrl">
+        <div class="chips" id="kChips" role="group" aria-label="연차 일수 빠른 선택">
+          <button type="button" class="chip" data-k="1">연차 1일</button>
+          <button type="button" class="chip" data-k="2">연차 2일</button>
+          <button type="button" class="chip" data-k="3">연차 3일</button>
+          <button type="button" class="chip" data-k="5">연차 5일</button>
+          <button type="button" class="chip" data-k="10">연차 10일</button>
+        </div>
+        <div class="slider-box">
+          <label for="kSlider">연차</label>
+          <input type="range" id="kSlider" min="1" max="15" step="1" value="2" aria-label="연차 일수">
+          <span class="k-val" id="kValue">1~15일</span>
+        </div>
+      </div>
+      <div class="best-banner" id="goldenBest" aria-live="polite"></div>
+      <div id="planList"></div>
+      <p id="planCount"></p>
+      <div class="more-row"><button type="button" class="btn" id="planMore" hidden>더 보기</button></div>
+    </div>
+  </section>
+
+  <!-- 02 연차 배분 시뮬레이터 -->
+  <section class="sec" id="sim">
+    <div class="sec-head"><span class="sec-num">02</span><h2>내 연차 배분 시뮬레이터</h2></div>
+    <p class="sec-sub">보유 연차를 넣고 위 카드에서 <b>담기</b>를 누르면, 남은 연차와 확보한 휴무가 바로 바뀌어요.</p>
+    <div class="panel">
+      <div class="sim-grid">
+        <div class="sim-input">
+          <label for="allowInput">보유 연차</label>
+          <div class="num-field">
+            <input id="allowInput" type="number" inputmode="numeric" min="0" max="30" step="1" value="15" aria-describedby="allowHint">
+            <span>일</span>
+          </div>
+          <div class="quick-allow" id="quickAllow">
+            <button type="button" data-al="10">10일</button>
+            <button type="button" data-al="15">15일</button>
+            <button type="button" data-al="20">20일</button>
+            <button type="button" data-al="25">25일</button>
+          </div>
+          <p class="hint" id="allowHint">기본 15일 · 0~30일까지 입력</p>
+        </div>
+        <div class="metrics">
+          <div class="metric"><span>사용 연차</span><b id="sumUsed">0일</b></div>
+          <div class="metric" id="mRemain"><span>남은 연차</span><b id="sumRemain">15일</b></div>
+          <div class="metric metric--hl"><span>확보한 휴무</span><b id="sumDays">0일</b></div>
+          <div class="metric"><span>최장 연속</span><b id="sumStreak">0일</b></div>
+        </div>
+      </div>
+      <div class="warn" id="simWarn" role="status" hidden></div>
+      <div class="picked">
+        <div class="picked-head">
+          <h3>담은 황금연휴 <span id="pickedCount">0개</span></h3>
+          <button type="button" class="btn btn--ghost" id="btnClear">전체 비우기</button>
+        </div>
+        <ul id="pickedList"></ul>
+        <p class="empty" id="pickedEmpty">아직 담은 연휴가 없어요. 위 추천 카드의 <b>담기</b>를 눌러 보세요.</p>
+        <div class="custom-row" id="customRow" hidden></div>
+        <p class="hint">12개월 달력에서 평일을 누르면 추천에 없는 날도 <b>직접 연차</b>로 표시할 수 있어요. (직접 표시 <b id="customCount">0일</b>)</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn--primary" id="btnCopyText">텍스트 요약 복사</button>
+        <button type="button" class="btn" id="btnCopyLink">공유 링크 복사</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 공휴일 목록 -->
+  <section class="sec" id="holidays">
+    <div class="sec-head"><span class="sec-num">03</span><h2>2027 공휴일 한눈에 보기</h2></div>
+    <p class="sec-sub">우주항공청 「2027년 월력요항」과 「관공서의 공휴일에 관한 규정」 기준입니다. 월을 눌러 좁혀 볼 수 있어요.</p>
+    <div class="panel">
+      <div class="chips" id="monthChips" role="group" aria-label="월별 필터"></div>
+      <p id="holidayCount" class="hint" aria-live="polite"></p>
+      <div class="hlist" id="holidayList"></div>
+    </div>
+  </section>
+
+  <!-- 04 달력 -->
+  <section class="sec" id="calendar">
+    <div class="sec-head"><span class="sec-num">04</span><h2>2027년 12개월 달력</h2></div>
+    <p class="sec-sub">공휴일(빨강)과 주말, 담은 연휴의 연차(초록), 직접 표시한 연차(파랑)를 한 장에 모아 봤어요.</p>
+    <div class="panel">
+      <div class="legend">
+        <span><i class="sw sw-hol"></i>공휴일</span>
+        <span><i class="sw sw-sub"></i>대체공휴일</span>
+        <span><i class="sw sw-leave"></i>담은 연휴의 연차</span>
+        <span><i class="sw sw-custom"></i>직접 표시한 연차</span>
+        <span><i class="sw sw-win"></i>담은 연휴 기간</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <p class="cal-hint">평일을 누르면 직접 연차로 표시되고, 다시 누르면 해제돼요. 주말·공휴일은 연차를 쓰지 않아요.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq">
+    <div class="sec-head"><span class="sec-num">FAQ</span><h2>자주 묻는 질문</h2></div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>2027년 설날 연휴와 대체공휴일은 언제인가요?</summary>
+        <div class="faq-a"><span class="a-mark" aria-hidden="true">A</span><p>2027년 설날은 2월 7일(일)이고, 설 연휴는 전날인 2월 6일(토)부터 설날 다음 날인 2월 8일(월)까지 사흘입니다. 설날이 일요일과 겹쳐 2월 9일(화)이 대체공휴일로 지정됐어요. 그래서 토요일부터 화요일까지 나흘(2월 6일~9일)을 쉬게 됩니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>2027년 추석 연휴는 언제이고 대체공휴일이 있나요?</summary>
+        <div class="faq-a"><span class="a-mark" aria-hidden="true">A</span><p>2027년 추석은 9월 15일(수)이고, 연휴는 9월 14일(화)부터 9월 16일(목)까지 사흘입니다. 사흘 모두 평일이라 주말과 겹치지 않아 대체공휴일은 없어요. 앞의 9월 13일(월)과 뒤의 9월 17일(금)에 연차를 내면 주말을 포함해 9월 11일(토)~9월 19일(일) 9일이 됩니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>2027년 공휴일은 모두 며칠인가요?</summary>
+        <div class="faq-a"><span class="a-mark" aria-hidden="true">A</span><p>우주항공청이 발표한 2027년 월력요항 기준으로 관공서 공휴일은 모두 24일(대체공휴일 7일 포함)이고, 일요일 52일을 더하면 적색표기일은 76일입니다. 설날(2월 7일)·현충일(6월 6일)·광복절(8월 15일)·개천절(10월 3일)이 일요일과 겹쳐 실질적인 관공서 공휴일은 72일, 여기에 토요일 52일을 더한 주 5일제 근무자의 쉬는 날은 119일입니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>2027년에 새로 생긴 공휴일이 있나요?</summary>
+        <div class="faq-a"><span class="a-mark" aria-hidden="true">A</span><p>네. 2026년 4월 30일 「관공서의 공휴일에 관한 규정」 개정으로 노동절(5월 1일)과 제헌절(7월 17일)이 관공서 공휴일에 추가됐어요. 2027년에는 노동절이 5월 1일(토)이라 5월 3일(월)이, 제헌절이 7월 17일(토)이라 7월 19일(월)이 각각 대체공휴일입니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>2027년 대체공휴일은 며칠이며 언제인가요?</summary>
+        <div class="faq-a"><span class="a-mark" aria-hidden="true">A</span><p>대체공휴일은 모두 7일로, 2월 9일(설날), 5월 3일(노동절), 7월 19일(제헌절), 8월 16일(광복절), 10월 4일(개천절), 10월 11일(한글날), 12월 27일(성탄절)입니다. 현충일(6월 6일)은 일요일이지만 대체공휴일 대상이 아니라 대체공휴일이 없어요.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>2027년에 선거일이나 임시공휴일이 있나요?</summary>
+        <div class="faq-a"><span class="a-mark" aria-hidden="true">A</span><p>2027년에는 임기만료에 따른 선거가 없어 선거일 공휴일이 없습니다. 다음 국회의원선거는 2028년 4월 12일, 대통령선거와 전국동시지방선거는 2030년입니다. 임시공휴일은 정부가 수시로 지정하는 날이라 2027년 1월 1일 기준으로 확정된 날이 없고, 이 도구에도 반영하지 않았어요.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>연차를 며칠 쓰면 가장 긴 황금연휴를 만들 수 있나요?</summary>
+        <div class="faq-a"><span class="a-mark" aria-hidden="true">A</span><p>연차 1일이면 추석 연휴에 9월 13일(월)을 더해 9월 11일(토)~9월 16일(목) 6일, 연차 2일이면 9월 13일(월)과 9월 17일(금)을 더해 9월 11일(토)~9월 19일(일) 9일, 연차 3일이면 9월 10일(금)까지 더해 9월 10일(금)~9월 19일(일) 10일이 가장 깁니다. 연차 4일이면 9월 9일(목)~9월 19일(일) 11일이 가장 길고, 10월 5일~8일에 연차를 내면 10월 2일(토)~10월 11일(월) 10일 연휴도 만들 수 있어요. 보유 연차에 맞춰 위의 황금연휴 TOP 추천에서 연차 일수를 바꿔 보세요.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>이 플래너의 연차 계산은 어떤 기준인가요?</summary>
+        <div class="faq-a"><span class="a-mark" aria-hidden="true">A</span><p>2027년 달력(1월 1일 금요일 시작)과 우주항공청 2027년 월력요항, 「관공서의 공휴일에 관한 규정」을 기준으로 토·일요일과 공휴일을 쉬는 날로 보고, 평일 중 쉬지 않는 날을 연차로 채웁니다. 주 5일제(월~금 근무)를 가정했으며, 회사마다 다른 근무 형태(교대 근무·격주 휴무 등), 반차·반반차, 하계휴가 등은 반영하지 않아요.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 출처 -->
+  <section class="sec" id="sources">
+    <div class="sec-head"><span class="sec-num">출처</span><h2>근거 자료와 안내</h2></div>
+    <div class="panel">
+      <ul class="sources">
+        <li>우주항공청 보도자료, <a href="https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=431" target="_blank" rel="noopener noreferrer">「2027년 월력요항」 발표</a> (2026-06-29) — 공휴일 24일·실질 72일·주 5일제 휴일 119일, 3일 이상 연휴 10번, 설날 2월 7일·추석 9월 15일</li>
+        <li>우주항공청, <a href="https://www.kasa.go.kr/prog/bbsArticle/BBSMSTR_000000000018/view.do?nttId=B000000003234Li6nD2" target="_blank" rel="noopener noreferrer">2027년 월력요항 공고</a> (공고 제2026-0078호, 2026-06-29)</li>
+        <li>한국천문연구원 천문우주지식정보, <a href="https://astro.kasi.re.kr/kor/life/post/almanac?search_year=2027" target="_blank" rel="noopener noreferrer">2027년 월력요항(달력자료)</a> — 국경일·공휴일·대체공휴일 날짜와 요일</li>
+        <li>국가법령정보센터, <a href="https://www.law.go.kr/lsInfoP.do?efYd=20260501&amp;lsiSeq=285779" target="_blank" rel="noopener noreferrer">관공서의 공휴일에 관한 규정</a> (대통령령 제36290호, 2026-04-30 개정·2026-05-01 시행) — 제2조 공휴일, 제3조 대체공휴일</li>
+        <li>중앙선거관리위원회, <a href="https://www.nec.go.kr/site/nec/ex/bbs/View.do?bcIdx=9174&amp;cbIdx=1100" target="_blank" rel="noopener noreferrer">공직선거제도</a> — 2027년 임기만료 선거 없음(국회의원선거 2028년, 대통령선거·지방선거 2030년)</li>
+      </ul>
+      <div class="notes">
+        <b>계산 기준</b> · 우주항공청 2027년 월력요항(2026-06-29 발표)과 「관공서의 공휴일에 관한 규정」(2026-04-30 개정)을 반영했어요. 주 5일제(월~금 근무, 토·일 휴무)를 가정하며, 임시공휴일·선거일·회사별 근무 형태(교대 근무, 격주 휴무, 반차 등)는 반영하지 않습니다. 참고용으로만 활용해 주세요.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">2027 공휴일·황금연휴 플래너 · 무료 웹툴 · 기준일 2027년 1월 1일 · 우주항공청 2027년 월력요항 반영</div>
+</footer>
+
+<div class="sticky-bar" id="stickyBar" aria-hidden="true">
+  <span>사용 <b id="sbUsed">0일</b></span>
+  <span>남은 연차 <b id="sbRemain">15일</b></span>
+  <span class="sb-hl">확보 휴무 <b id="sbDays">0일</b></span>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================================================================ 2027 데이터 */
+  var YEAR = 2027;
+  var N = 365;
+  var DOW_KO = ['일','월','화','수','목','금','토'];
+
+  // 우주항공청 「2027년 월력요항」(2026-06-29) · 관공서의 공휴일에 관한 규정(2026-04-30 개정)
+  var HOLIDAY_DEFS = [
+    { md:'0101', name:'신정', cat:'법정공휴일', basis:'제2조 제3호', short:'신정', memo:'1월 1일' },
+    { md:'0206', name:'설날 연휴', cat:'법정공휴일', basis:'제2조 제4호', short:'설날', memo:'설날 전날 · 토요일과 겹침(대체 없음)' },
+    { md:'0207', name:'설날', cat:'법정공휴일', basis:'제2조 제4호', short:'설날', memo:'음력 1월 1일 · 일요일과 겹침 → 2/9(화) 대체' },
+    { md:'0208', name:'설날 연휴', cat:'법정공휴일', basis:'제2조 제4호', short:'설날', memo:'설날 다음 날' },
+    { md:'0209', name:'대체공휴일 (설날)', cat:'대체공휴일', basis:'제3조 제1항 제2호', short:'대체(설날)', sub:true, memo:'설날이 일요일과 겹쳐 대체' },
+    { md:'0301', name:'삼일절', cat:'국경일', basis:'제2조 제2호', short:'삼일절', memo:'국경일' },
+    { md:'0501', name:'노동절', cat:'법정공휴일', basis:'제2조 제6호', short:'노동절', memo:'2026년 공휴일 신설 · 토요일과 겹침 → 5/3(월) 대체' },
+    { md:'0503', name:'대체공휴일 (노동절)', cat:'대체공휴일', basis:'제3조 제1항 제1호', short:'대체(노동절)', sub:true, memo:'노동절이 토요일과 겹쳐 대체' },
+    { md:'0505', name:'어린이날', cat:'법정공휴일', basis:'제2조 제7호', short:'어린이날', memo:'수요일' },
+    { md:'0513', name:'부처님오신날', cat:'법정공휴일', basis:'제2조 제5호', short:'부처님오신날', memo:'음력 4월 8일 · 목요일' },
+    { md:'0606', name:'현충일', cat:'법정공휴일', basis:'제2조 제8호', short:'현충일', memo:'일요일과 겹침 · 대체공휴일 대상 아님' },
+    { md:'0717', name:'제헌절', cat:'국경일', basis:'제2조 제2호', short:'제헌절', memo:'2026년 공휴일 재지정 · 토요일과 겹침 → 7/19(월) 대체' },
+    { md:'0719', name:'대체공휴일 (제헌절)', cat:'대체공휴일', basis:'제3조 제1항 제1호', short:'대체(제헌절)', sub:true, memo:'제헌절이 토요일과 겹쳐 대체' },
+    { md:'0815', name:'광복절', cat:'국경일', basis:'제2조 제2호', short:'광복절', memo:'일요일과 겹침 → 8/16(월) 대체' },
+    { md:'0816', name:'대체공휴일 (광복절)', cat:'대체공휴일', basis:'제3조 제1항 제1호', short:'대체(광복절)', sub:true, memo:'광복절이 일요일과 겹쳐 대체' },
+    { md:'0914', name:'추석 연휴', cat:'법정공휴일', basis:'제2조 제9호', short:'추석', memo:'추석 전날' },
+    { md:'0915', name:'추석', cat:'법정공휴일', basis:'제2조 제9호', short:'추석', memo:'음력 8월 15일 · 수요일' },
+    { md:'0916', name:'추석 연휴', cat:'법정공휴일', basis:'제2조 제9호', short:'추석', memo:'추석 다음 날' },
+    { md:'1003', name:'개천절', cat:'국경일', basis:'제2조 제2호', short:'개천절', memo:'일요일과 겹침 → 10/4(월) 대체' },
+    { md:'1004', name:'대체공휴일 (개천절)', cat:'대체공휴일', basis:'제3조 제1항 제1호', short:'대체(개천절)', sub:true, memo:'개천절이 일요일과 겹쳐 대체' },
+    { md:'1009', name:'한글날', cat:'국경일', basis:'제2조 제2호', short:'한글날', memo:'토요일과 겹침 → 10/11(월) 대체' },
+    { md:'1011', name:'대체공휴일 (한글날)', cat:'대체공휴일', basis:'제3조 제1항 제1호', short:'대체(한글날)', sub:true, memo:'한글날이 토요일과 겹쳐 대체' },
+    { md:'1225', name:'성탄절', cat:'법정공휴일', basis:'제2조 제10호', short:'성탄절', memo:'기독탄신일 · 토요일과 겹침 → 12/27(월) 대체' },
+    { md:'1227', name:'대체공휴일 (성탄절)', cat:'대체공휴일', basis:'제3조 제1항 제1호', short:'대체(성탄절)', sub:true, memo:'기독탄신일이 토요일과 겹쳐 대체' }
+  ];
+  var BLOCK_LABELS = { '0101':'신정', '0206':'설날', '0227':'삼일절', '0501':'노동절', '0505':'어린이날', '0513':'부처님오신날', '0605':'현충일', '0717':'제헌절', '0814':'광복절', '0914':'추석', '1002':'개천절', '1009':'한글날', '1225':'성탄절' };
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+  var dates = [], md4 = [], mm = [], dd = [], dow = [], isWeekend = [], isHol = [], isSub = [], free = [], cost = [];
+  var holByMd = {}, idxByMd = {};
+  HOLIDAY_DEFS.forEach(function(h, i){ holByMd[h.md] = i; });
+
+  for (var i = 0; i < N; i++) {
+    var dt = new Date(Date.UTC(YEAR, 0, 1 + i));
+    var m = dt.getUTCMonth() + 1, d = dt.getUTCDate(), w = dt.getUTCDay();
+    var key = pad2(m) + pad2(d);
+    dates.push(YEAR + '-' + pad2(m) + '-' + pad2(d));
+    md4.push(key); mm.push(m); dd.push(d); dow.push(w);
+    isWeekend.push(w === 0 || w === 6);
+    var hIdx = Object.prototype.hasOwnProperty.call(holByMd, key) ? holByMd[key] : -1;
+    isHol.push(hIdx >= 0);
+    isSub.push(hIdx >= 0 && !!HOLIDAY_DEFS[hIdx].sub);
+    idxByMd[key] = i;
+  }
+  for (var i2 = 0; i2 < N; i2++) {
+    var f = isWeekend[i2] || isHol[i2];
+    free.push(f);
+    cost.push(f ? 0 : 1);
+  }
+
+  // 이어서 쉬는 날 묶음(공휴일을 포함한 연속 무휴일 구간)
+  var blocks = [];
+  (function(){
+    var i = 0;
+    while (i < N) {
+      if (free[i]) {
+        var j = i;
+        while (j + 1 < N && free[j + 1]) j++;
+        var hasHol = false, firstHol = -1;
+        for (var t = i; t <= j; t++) { if (isHol[t]) { hasHol = true; if (firstHol < 0) firstHol = t; } }
+        if (hasHol) {
+          var label = BLOCK_LABELS[md4[i]] || HOLIDAY_DEFS[holByMd[md4[firstHol]]].short;
+          blocks.push({ s: i, e: j, label: label });
+        }
+        i = j + 1;
+      } else i++;
+    }
+  })();
+  function blockOf(idx){
+    for (var b = 0; b < blocks.length; b++) { if (blocks[b].s <= idx && idx <= blocks[b].e) return blocks[b]; }
+    return null;
+  }
+
+  var pre = [0];
+  for (var p = 0; p < N; p++) pre[p + 1] = pre[p] + cost[p];
+  function costRange(a, b){
+    if (a < 0 || b >= N || a > b) return 1e9;
+    return pre[b + 1] - pre[a];
+  }
+
+  /* ================================================================ 황금연휴 알고리즘
+     연차 k일을 쓸 때: 공휴일 묶음 i..j 를 연차로 이어 붙이고, 남은 연차로 앞뒤를 최대한 늘린다.
+     앞뒤로 공휴일·주말이 따라 붙으면 비용 0으로 같이 포함된다. */
+  function expandSide(startIdx, dir, maxb){
+    var gains = new Array(maxb + 1).fill(0);
+    var i = startIdx, c = 0, g = 0;
+    for (var l = 1; l <= maxb; l++) {
+      while (i >= 0 && i < N) {
+        if (free[i]) { g++; i += dir; }
+        else if (c < l) { c++; g++; i += dir; }
+        else break;
+      }
+      gains[l] = g;
+    }
+    return gains;
+  }
+  function leaveIdxList(a, b){
+    var out = [];
+    for (var i = a; i <= b; i++) if (cost[i] === 1) out.push(i);
+    return out;
+  }
+  function dateId(a, b){ return 'c' + md4[a] + '-' + md4[b]; }
+
+  var PLANS_CACHE = {};
+  var PLAN_REG = {};      // 모든 창(window) → {id,a,b,len,cost,label,leave}
+  var ID2FAMILY = {};     // 창 id → 가족(family) id
+
+  function buildPlans(k){
+    if (PLANS_CACHE[k]) return PLANS_CACHE[k];
+    var cand = {};
+    for (var bi = 0; bi < blocks.length; bi++) {
+      for (var bj = bi; bj < blocks.length; bj++) {
+        var internal = 0;
+        for (var t = bi; t < bj; t++) internal += costRange(blocks[t].e + 1, blocks[t + 1].s - 1);
+        if (internal > k) continue;
+        var rem = k - internal;
+        var a0 = blocks[bi].s, b0 = blocks[bj].e;
+        var gl = expandSide(a0 - 1, -1, rem);
+        var gr = expandSide(b0 + 1, 1, rem);
+        for (var l = 0; l <= rem; l++) {
+          for (var r = 0; r <= rem - l; r++) {
+            var A = a0 - gl[l], B = b0 + gr[r], c = internal + l + r;
+            var ck = A + '-' + B;
+            if (!cand[ck] || c < cand[ck].cost) cand[ck] = { a: A, b: B, len: B - A + 1, cost: c };
+          }
+        }
+      }
+    }
+    var opts = [];
+    Object.keys(cand).forEach(function(key){
+      var o = cand[key];
+      if (o.len < 3) return;
+      if (!(costRange(o.a - 1, o.b) > k && costRange(o.a, o.b + 1) > k)) return; // 더 늘릴 수 있으면 제외
+      opts.push(o);
+    });
+    var fams = {};
+    opts.forEach(function(o){
+      var bs = [];
+      for (var t = 0; t < blocks.length; t++) { if (!(blocks[t].e < o.a || blocks[t].s > o.b)) bs.push(t); }
+      var fk = bs.join(',');
+      if (!fams[fk]) fams[fk] = { bs: bs, arr: [] };
+      fams[fk].arr.push(o);
+    });
+    var result = [];
+    Object.keys(fams).forEach(function(fk){
+      var fam = fams[fk];
+      var arr = fam.arr.slice().sort(function(x, y){ return (y.len - x.len) || (x.cost - y.cost) || (x.a - y.a); });
+      var best = arr[0];
+      var vs = arr.filter(function(o){ return o.len === best.len && o.cost === best.cost; }).sort(function(x, y){ return x.a - y.a; });
+      var seenA = {}, variants = [];
+      vs.forEach(function(o){ if (!seenA[o.a]) { seenA[o.a] = 1; variants.push(o); } });
+      var label = fam.bs.map(function(t){ return blocks[t].label; }).join('·');
+      var famId = dateId(best.a, best.b);
+      var out = {
+        id: famId, a: best.a, b: best.b, len: best.len, cost: best.cost, label: label,
+        variants: variants.map(function(o){
+          var vid = dateId(o.a, o.b);
+          var rec = { id: vid, a: o.a, b: o.b, len: o.len, cost: o.cost, leave: leaveIdxList(o.a, o.b), label: label };
+          if (!PLAN_REG[vid]) PLAN_REG[vid] = rec;
+          ID2FAMILY[vid] = famId;
+          return rec;
+        })
+      };
+      result.push(out);
+    });
+    result.sort(function(x, y){ return (y.len - x.len) || (x.cost - y.cost) || (x.a - y.a); });
+    PLANS_CACHE[k] = result;
+    return result;
+  }
+  for (var kk = 1; kk <= 15; kk++) buildPlans(kk);
+
+  /* ================================================================ 상태 */
+  var LS_KEY = 'holiday-planner-2027-v1';
+  var state = { k: 2, al: 15, checked: {}, custom: {}, showAll: false };
+  var TOP_N = 6;
+
+  function has(obj, key){ return Object.prototype.hasOwnProperty.call(obj, key); }
+  function checkedCount(){ return Object.keys(state.checked).length; }
+
+  function fmtDate(idx){ return mm[idx] + '/' + dd[idx] + '(' + DOW_KO[dow[idx]] + ')'; }
+  function fmtRange(a, b){ return fmtDate(a) + ' ~ ' + fmtDate(b); }
+  function fmtDateLong(idx){ return mm[idx] + '월 ' + dd[idx] + '일(' + DOW_KO[dow[idx]] + ')'; }
+
+  /* ================================================================ 계산 */
+  function computeSim(){
+    var usedSet = {}, covered = {}, plans = [], leaveSet = {};
+    Object.keys(state.checked).forEach(function(id){
+      var p = PLAN_REG[id];
+      if (!p) return;
+      plans.push(p);
+      p.leave.forEach(function(x){ usedSet[x] = 1; leaveSet[x] = 1; });
+      for (var i = p.a; i <= p.b; i++) covered[i] = 1;
+    });
+    Object.keys(state.custom).forEach(function(xs){ var x = +xs; usedSet[x] = 1; covered[x] = 1; });
+    var used = Object.keys(usedSet).length;
+    var remain = state.al - used;
+    var totalDays = Object.keys(covered).length;
+    var idxs = Object.keys(covered).map(Number).sort(function(a, b){ return a - b; });
+    var streak = 0, cur = 0, prev = -2;
+    idxs.forEach(function(x){ if (x === prev + 1) cur++; else cur = 1; prev = x; if (cur > streak) streak = cur; });
+    plans.sort(function(x, y){ return (x.a - y.a) || (x.b - y.b); });
+    var customList = Object.keys(state.custom).map(Number).sort(function(a, b){ return a - b; });
+    return { plans: plans, usedSet: usedSet, leaveSet: leaveSet, covered: covered, used: used, remain: remain, totalDays: totalDays, streak: streak, customList: customList };
+  }
+
+  /* ================================================================ 렌더: 황금연휴 */
+  var $ = function(id){ return document.getElementById(id); };
+
+  function renderGolden(){
+    var plans = buildPlans(state.k);
+    // 칩 · 슬라이더
+    Array.prototype.forEach.call(document.querySelectorAll('#kChips .chip'), function(c){ c.classList.toggle('is-on', +c.getAttribute('data-k') === state.k); });
+    $('kSlider').value = state.k;
+    $('kValue').textContent = '연차 ' + state.k + '일';
+
+    // 배너
+    var top = plans[0];
+    var banner = $('goldenBest');
+    if (top) {
+      banner.innerHTML = '<span class="bb-lead">연차 ' + state.k + '일 쓰면</span>' +
+        '<span class="bb-big">' + top.len + '일<small> 연휴</small></span>' +
+        '<span class="bb-where">최고는 <b>' + esc(top.label) + '</b> ' + fmtRange(top.a, top.b) + '</span>';
+    } else {
+      banner.innerHTML = '<span class="bb-lead">연차 ' + state.k + '일로 만들 수 있는 연휴를 찾지 못했어요.</span>';
+    }
+
+    // 카드
+    var shown = state.showAll ? plans : plans.slice(0, TOP_N);
+    var html = '';
+    shown.forEach(function(fam, i){
+      var active = null;
+      for (var v = 0; v < fam.variants.length; v++) { if (has(state.checked, fam.variants[v].id)) { active = fam.variants[v]; break; } }
+      var picked = !!active;
+      if (!active) active = fam.variants[0];
+      var alts = fam.variants.filter(function(x){ return x.id !== active.id; }).slice(0, 3);
+      html += '<article class="plan' + (picked ? ' is-picked' : '') + '" data-family="' + fam.id + '" data-variant="' + active.id + '">';
+      html += '<div class="plan-head"><span class="rank' + (i < 3 ? ' rank--top' : '') + '">' + (i + 1) + '</span>';
+      html += '<h3 class="plan-name">' + esc(fam.label) + (i === 0 ? '<span class="tag-best">최장</span>' : '') + '</h3>';
+      html += '<button type="button" class="pick-btn" data-id="' + active.id + '" aria-pressed="' + (picked ? 'true' : 'false') + '"><span class="pick-box" aria-hidden="true"></span><span class="pick-label">' + (picked ? '담김' : '담기') + '</span></button></div>';
+      html += '<div class="plan-body"><div class="plan-total"><b>' + active.len + '</b><span>일</span></div>';
+      html += '<div class="plan-meta"><div class="plan-range">' + fmtRange(active.a, active.b) + '</div>';
+      html += '<div class="plan-leave">연차 ' + active.cost + '일 · ' + active.leave.map(function(x){ return '<span class="lchip">' + fmtDate(x) + '</span>'; }).join(' ') + '</div></div></div>';
+      if (alts.length) {
+        html += '<div class="plan-alt"><span class="alt-lead">다른 배치</span>';
+        alts.forEach(function(v){
+          html += '<button type="button" class="alt-btn" data-id="' + v.id + '">' + fmtRange(v.a, v.b) + ' · 연차 ' + v.leave.map(fmtDate).join(', ') + '</button>';
+        });
+        html += '</div>';
+      }
+      html += '</article>';
+    });
+    $('planList').innerHTML = html;
+    $('planCount').textContent = '연차 ' + state.k + '일 기준 추천 ' + plans.length + '개 중 ' + shown.length + '개 표시';
+    var more = $('planMore');
+    if (plans.length > TOP_N) {
+      more.hidden = false;
+      more.textContent = state.showAll ? '접기' : '더 보기 (전체 ' + plans.length + '개)';
+    } else {
+      more.hidden = true;
+    }
+  }
+
+  function esc(s){
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ================================================================ 렌더: 시뮬레이터 */
+  function renderSim(){
+    var sim = computeSim();
+    $('sumUsed').textContent = sim.used + '일';
+    $('sumRemain').textContent = sim.remain + '일';
+    $('sumDays').textContent = sim.totalDays + '일';
+    $('sumStreak').textContent = sim.streak + '일';
+    $('mRemain').classList.toggle('is-over', sim.remain < 0);
+    $('pickedCount').textContent = sim.plans.length + '개';
+    $('customCount').textContent = sim.customList.length + '일';
+
+    var warn = $('simWarn');
+    if (sim.remain < 0) {
+      warn.hidden = false;
+      warn.textContent = '연차가 ' + (-sim.remain) + '일 부족해요. 보유 연차 ' + state.al + '일보다 ' + sim.used + '일을 썼어요. 카드를 빼거나 보유 연차를 조정해 주세요.';
+    } else {
+      warn.hidden = true;
+      warn.textContent = '';
+    }
+
+    var list = $('pickedList');
+    var html = '';
+    sim.plans.forEach(function(p){
+      html += '<li class="picked-item" data-id="' + p.id + '"><div class="pi-main"><b>' + esc(p.label) + '</b> · ' + fmtRange(p.a, p.b) + ' <b>' + p.len + '일</b><small>연차 ' + p.cost + '일: ' + p.leave.map(fmtDate).join(', ') + '</small></div>' +
+        '<button type="button" class="x-btn" data-remove="' + p.id + '" aria-label="' + esc(p.label) + ' 빼기">×</button></li>';
+    });
+    list.innerHTML = html;
+    $('pickedEmpty').hidden = sim.plans.length > 0;
+
+    var crow = $('customRow');
+    if (sim.customList.length) {
+      crow.hidden = false;
+      crow.innerHTML = '<span>직접 표시한 연차</span>' + sim.customList.map(function(x){ return '<span class="cchip">' + fmtDate(x) + '</span>'; }).join('') +
+        '<button type="button" class="btn btn--ghost" id="btnClearCustom">직접 표시 지우기</button>';
+    } else {
+      crow.hidden = true;
+      crow.innerHTML = '';
+    }
+
+    // 보유 연차 입력 · 빠른 선택
+    if (document.activeElement !== $('allowInput')) $('allowInput').value = state.al;
+    Array.prototype.forEach.call(document.querySelectorAll('#quickAllow button'), function(b){ b.classList.toggle('is-on', +b.getAttribute('data-al') === state.al); });
+
+    // 모바일 고정 바
+    $('sbUsed').textContent = sim.used + '일';
+    $('sbRemain').textContent = sim.remain + '일';
+    $('sbDays').textContent = sim.totalDays + '일';
+  }
+
+  /* ================================================================ 렌더: 공휴일 목록 */
+  var monthFilter = 'all';
+  function renderHolidayChips(){
+    var counts = {};
+    for (var m = 1; m <= 12; m++) counts[m] = 0;
+    HOLIDAY_DEFS.forEach(function(h){ counts[+h.md.slice(0, 2)]++; });
+    var html = '<button type="button" class="chip' + (monthFilter === 'all' ? ' is-on' : '') + '" data-month="all">전체<i>24</i></button>';
+    for (var m2 = 1; m2 <= 12; m2++) {
+      html += '<button type="button" class="chip' + (monthFilter === m2 ? ' is-on' : '') + '" data-month="' + m2 + '">' + m2 + '월<i>' + counts[m2] + '</i></button>';
+    }
+    $('monthChips').innerHTML = html;
+  }
+  function badgeClass(cat){
+    if (cat === '대체공휴일') return 'hb-sub';
+    if (cat === '국경일') return 'hb-national';
+    return 'hb-legal';
+  }
+  function renderHolidayList(){
+    var rows = '', shown = 0, lastMonth = 0;
+    HOLIDAY_DEFS.forEach(function(h){
+      var idx = idxByMd[h.md];
+      var m = mm[idx];
+      if (monthFilter !== 'all' && m !== monthFilter) return;
+      if (monthFilter === 'all' && m !== lastMonth) {
+        rows += '<div class="hmonth">' + m + '월</div>';
+        lastMonth = m;
+      }
+      shown++;
+      var blk = blockOf(idx);
+      var dowCls = dow[idx] === 0 ? 'dow--sun' : (dow[idx] === 6 ? 'dow--sat' : 'dow--wk');
+      rows += '<div class="hrow" data-md="' + h.md + '">' +
+        '<div class="hdate"><b>' + m + '.' + dd[idx] + '</b><span class="dow ' + dowCls + '">' + DOW_KO[dow[idx]] + '</span></div>' +
+        '<div class="hmain"><div class="hname">' + esc(h.name) + ' <span class="hbadge ' + badgeClass(h.cat) + '">' + h.cat + '</span></div>' +
+        '<div class="hmemo">' + esc(h.memo) + ' · ' + h.basis + '</div></div>' +
+        '<div class="hspan">' + (blk ? (blk.e - blk.s + 1) + '일 연휴<span>' + mm[blk.s] + '/' + dd[blk.s] + '~' + mm[blk.e] + '/' + dd[blk.e] + '</span>' : '') + '</div>' +
+        '</div>';
+    });
+    if (!rows) rows = '<p class="hempty">' + monthFilter + '월에는 공휴일이 없어요.</p>';
+    $('holidayList').innerHTML = rows;
+    $('holidayCount').textContent = monthFilter === 'all' ? ('전체 24일 표시 중 · 법정 공휴일 24일(대체공휴일 7일 포함)') : (monthFilter + '월 공휴일 ' + shown + '일');
+  }
+
+  /* ================================================================ 달력 */
+  function buildCalendar(){
+    var html = '';
+    for (var m = 1; m <= 12; m++) {
+      var first = idxByMd[pad2(m) + '01'];
+      var cnt = 0;
+      for (var t = first; t < N && mm[t] === m; t++) cnt++;
+      var holNames = [], seenNames = {};
+      for (var h = first; h < first + cnt; h++) {
+        if (isHol[h] && !isSub[h]) {
+          var nm = HOLIDAY_DEFS[holByMd[md4[h]]].short;
+          if (!seenNames[nm]) { seenNames[nm] = 1; holNames.push(nm); }
+        }
+      }
+      html += '<div class="month" data-month="' + m + '">';
+      html += '<div class="month-head"><b>' + m + '월</b><span class="month-hols">' + esc(holNames.length > 2 ? holNames.slice(0, 2).join('·') + ' 외' : holNames.join('·')) + '</span></div>';
+      html += '<div class="dow-row" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>';
+      html += '<div class="days">';
+      for (var b = 0; b < dow[first]; b++) html += '<span class="day out" aria-hidden="true"></span>';
+      for (var i = first; i < first + cnt; i++) {
+        var cls = 'day';
+        if (dow[i] === 0) cls += ' sun';
+        if (dow[i] === 6) cls += ' sat';
+        if (isHol[i]) cls += ' hol';
+        if (isSub[i]) cls += ' sub';
+        var isToday = dates[i] === todayStr;
+        if (isToday) cls += ' today';
+        var title = mm[i] + '월 ' + dd[i] + '일(' + DOW_KO[dow[i]] + ')';
+        if (isHol[i]) title += ' · ' + HOLIDAY_DEFS[holByMd[md4[i]]].name;
+        else if (free[i]) title += ' · 주말';
+        else title += ' · 평일 (눌러서 직접 연차 표시)';
+        if (free[i]) html += '<span class="' + cls + '" data-idx="' + i + '" title="' + esc(title) + '">' + dd[i] + '</span>';
+        else html += '<button type="button" class="' + cls + '" data-idx="' + i + '" aria-pressed="false" title="' + esc(title) + '">' + dd[i] + '</button>';
+      }
+      html += '</div></div>';
+    }
+    $('calGrid').innerHTML = html;
+  }
+  var todayStr = (function(){
+    var n = new Date();
+    if (n.getFullYear() !== YEAR) return '';
+    return YEAR + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate());
+  })();
+
+  function updateCalendar(){
+    var sim = computeSim();
+    var cells = document.querySelectorAll('#calGrid .day[data-idx]');
+    Array.prototype.forEach.call(cells, function(el){
+      var i = +el.getAttribute('data-idx');
+      var isLeave = !!sim.leaveSet[i];
+      var isCustom = has(state.custom, String(i));
+      var inWin = !!sim.covered[i] && !isLeave && !isCustom && !isHol[i];
+      el.classList.toggle('leave', isLeave);
+      el.classList.toggle('custom', isCustom);
+      el.classList.toggle('inwin', inWin);
+      if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', (isLeave || isCustom) ? 'true' : 'false');
+    });
+  }
+
+  /* ================================================================ 요약 텍스트 · 공유 링크 */
+  function buildSummaryText(){
+    var sim = computeSim();
+    var lines = [];
+    lines.push('[2027 공휴일·황금연휴 플래너]');
+    lines.push('2027년 법정 공휴일 24일(대체공휴일 7일 포함) · 주 5일제 기준 쉬는 날 119일');
+    lines.push('');
+    lines.push('■ 내 연차 배분');
+    lines.push('보유 연차 ' + state.al + '일 · 사용 ' + sim.used + '일 · 남은 ' + sim.remain + '일' + (sim.remain < 0 ? ' (' + (-sim.remain) + '일 부족)' : ''));
+    if (sim.plans.length || sim.customList.length) {
+      lines.push('확보한 휴무 ' + sim.totalDays + '일 (최장 ' + sim.streak + '일 연속)');
+    } else {
+      lines.push('아직 담은 연휴가 없어요.');
+    }
+    sim.plans.forEach(function(p, n){
+      lines.push((n + 1) + ') ' + p.label + ' — ' + fmtRange(p.a, p.b) + ' ' + p.len + '일 (연차 ' + p.cost + '일: ' + p.leave.map(fmtDate).join(', ') + ')');
+    });
+    if (sim.customList.length) lines.push('직접 표시한 연차: ' + sim.customList.map(fmtDate).join(', '));
+    lines.push('');
+    lines.push('■ 2027년 대체공휴일 7일: 2/9(설날) 5/3(노동절) 7/19(제헌절) 8/16(광복절) 10/4(개천절) 10/11(한글날) 12/27(성탄절)');
+    lines.push('※ 기준: 우주항공청 2027년 월력요항(2026-06-29)·관공서의 공휴일에 관한 규정. 주 5일제 가정, 임시공휴일 미반영.');
+    return lines.join('\n');
+  }
+
+  function buildShareUrl(){
+    var sim = computeSim();
+    var parts = ['k=' + state.k, 'al=' + state.al];
+    var cards = Object.keys(state.checked).sort();
+    if (cards.length) parts.push('cards=' + cards.join(','));
+    var picks = Object.keys(sim.usedSet).map(Number).sort(function(a, b){ return a - b; }).map(function(i){ return md4[i]; });
+    if (picks.length) parts.push('pick=' + picks.join(','));
+    var base = location.href.split('?')[0].split('#')[0];
+    return base + '?' + parts.join('&');
+  }
+
+  /* ================================================================ URL · 저장 */
+  function loadFromURL(){
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { return false; }
+    var any = false;
+    if (q.has('k')) {
+      var k = parseInt(q.get('k'), 10);
+      if (isFinite(k) && k >= 1 && k <= 15) { state.k = k; any = true; }
+    }
+    if (q.has('al')) {
+      var al = parseInt(q.get('al'), 10);
+      if (isFinite(al) && al >= 0 && al <= 30) { state.al = al; any = true; }
+    }
+    if (q.has('cards')) {
+      q.get('cards').split(',').forEach(function(id){
+        id = id.trim();
+        if (PLAN_REG[id]) { state.checked[id] = true; any = true; }
+      });
+    }
+    if (q.has('pick')) {
+      any = true;
+      var cardLeave = {};
+      Object.keys(state.checked).forEach(function(id){ PLAN_REG[id].leave.forEach(function(x){ cardLeave[x] = 1; }); });
+      q.get('pick').split(',').forEach(function(s){
+        s = s.trim();
+        if (!/^\d{4}$/.test(s)) return;
+        if (!has(idxByMd, s)) return;
+        var i = idxByMd[s];
+        if (cost[i] !== 1) return;      // 평일(연차 대상)만
+        if (cardLeave[i]) return;
+        state.custom[String(i)] = true;
+      });
+    }
+    return any;
+  }
+  function loadLS(){
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== 'object') return false;
+      if (d.k >= 1 && d.k <= 15) state.k = Math.floor(d.k);
+      if (d.al >= 0 && d.al <= 30) state.al = Math.floor(d.al);
+      if (Array.isArray(d.checked)) d.checked.forEach(function(id){ if (PLAN_REG[id]) state.checked[id] = true; });
+      if (Array.isArray(d.custom)) d.custom.forEach(function(x){ x = +x; if (x >= 0 && x < N && cost[x] === 1) state.custom[String(x)] = true; });
+      return true;
+    } catch (e) { return false; }
+  }
+  function save(){
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({
+        k: state.k, al: state.al,
+        checked: Object.keys(state.checked),
+        custom: Object.keys(state.custom).map(Number)
+      }));
+    } catch (e) {}
+  }
+
+  /* ================================================================ 상호작용 */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2800);
+  }
+  function copyText(text, okMsg){
+    function fallback(){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast(ok ? okMsg : '복사에 실패했어요. 화면에서 직접 선택해 복사해 주세요.');
+      } catch (e) { toast('복사에 실패했어요. 화면에서 직접 선택해 복사해 주세요.'); }
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
+    } else fallback();
+  }
+
+  function updateAll(){ renderGolden(); renderSim(); updateCalendar(); save(); }
+
+  // 연차 일수 빠른 선택 · 슬라이더
+  $('kChips').addEventListener('click', function(e){
+    var c = e.target.closest('button.chip');
+    if (!c) return;
+    state.k = +c.getAttribute('data-k');
+    state.showAll = false;
+    updateAll();
+  });
+  $('kSlider').addEventListener('input', function(e){
+    var v = parseInt(e.target.value, 10);
+    if (isFinite(v)) { state.k = Math.min(15, Math.max(1, v)); state.showAll = false; updateAll(); }
+  });
+  $('planMore').addEventListener('click', function(){ state.showAll = !state.showAll; renderGolden(); });
+
+  // 카드: 담기 · 다른 배치
+  $('planList').addEventListener('click', function(e){
+    var pick = e.target.closest('.pick-btn');
+    if (pick) {
+      var id = pick.getAttribute('data-id');
+      if (has(state.checked, id)) delete state.checked[id];
+      else state.checked[id] = true;
+      updateAll();
+      return;
+    }
+    var alt = e.target.closest('.alt-btn');
+    if (alt) {
+      var vid = alt.getAttribute('data-id');
+      var fam = null, plans = buildPlans(state.k);
+      for (var i = 0; i < plans.length; i++) {
+        var hit = false;
+        for (var j = 0; j < plans[i].variants.length; j++) if (plans[i].variants[j].id === vid) hit = true;
+        if (hit) { fam = plans[i]; break; }
+      }
+      if (fam) {
+        fam.variants.forEach(function(v){ delete state.checked[v.id]; });
+        state.checked[vid] = true;
+        updateAll();
+      }
+      return;
+    }
+  });
+
+  // 시뮬레이터
+  $('allowInput').addEventListener('input', function(e){
+    var raw = e.target.value;
+    if (raw === '') return;
+    var v = parseInt(raw, 10);
+    if (!isFinite(v)) return;
+    state.al = Math.min(30, Math.max(0, v));
+    renderSim(); updateCalendar(); save();
+  });
+  $('allowInput').addEventListener('blur', function(){ $('allowInput').value = state.al; });
+  $('quickAllow').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-al]');
+    if (!b) return;
+    state.al = +b.getAttribute('data-al');
+    $('allowInput').value = state.al;
+    renderSim(); updateCalendar(); save();
+  });
+  $('pickedList').addEventListener('click', function(e){
+    var b = e.target.closest('.x-btn');
+    if (!b) return;
+    delete state.checked[b.getAttribute('data-remove')];
+    updateAll();
+  });
+  $('customRow').addEventListener('click', function(e){
+    if (e.target && e.target.id === 'btnClearCustom') {
+      state.custom = {};
+      updateAll();
+      toast('직접 표시한 연차를 지웠어요.');
+    }
+  });
+  $('btnClear').addEventListener('click', function(){
+    if (!checkedCount() && !Object.keys(state.custom).length) { toast('비울 내용이 없어요.'); return; }
+    state.checked = {}; state.custom = {};
+    updateAll();
+    toast('담은 연휴를 모두 비웠어요.');
+  });
+  $('btnCopyText').addEventListener('click', function(){ copyText(buildSummaryText(), '텍스트 요약을 복사했어요.'); });
+  $('btnCopyLink').addEventListener('click', function(){ copyText(buildShareUrl(), '공유 링크를 복사했어요.'); });
+
+  // 월별 필터
+  $('monthChips').addEventListener('click', function(e){
+    var c = e.target.closest('button.chip');
+    if (!c) return;
+    var v = c.getAttribute('data-month');
+    monthFilter = v === 'all' ? 'all' : +v;
+    renderHolidayChips(); renderHolidayList();
+  });
+
+  // 달력 평일 클릭 → 직접 연차
+  $('calGrid').addEventListener('click', function(e){
+    var btn = e.target.closest('button.day');
+    if (!btn) return;
+    var i = +btn.getAttribute('data-idx');
+    if (has(state.custom, String(i))) { delete state.custom[String(i)]; updateAll(); return; }
+    var sim = computeSim();
+    if (sim.leaveSet[i]) { toast('이미 담은 황금연휴에 들어 있는 연차예요.'); return; }
+    state.custom[String(i)] = true;
+    updateAll();
+  });
+
+  /* ================================================================ 시작 */
+  var usedURL = loadFromURL();
+  if (!usedURL) loadLS();
+  renderHolidayChips();
+  renderHolidayList();
+  buildCalendar();
+  updateAll();
+
+  // 테스트 · 디버깅용 (읽기 전용 API)
+  window.HolidayPlanner2027 = {
+    state: state,
+    buildPlans: buildPlans,
+    computeSim: computeSim,
+    buildSummaryText: buildSummaryText,
+    buildShareUrl: buildShareUrl,
+    blocks: blocks,
+    days: dates,
+    cost: cost,
+    free: free,
+    isHol: isHol,
+    holidayDefs: HOLIDAY_DEFS,
+    planReg: PLAN_REG
+  };
+})();
+</script>
+  <!-- Private, cookie-less visitor stats (GoatCounter) — dashboard visible only to the logged-in owner -->
+  <script data-goatcounter="https://koreansumilim.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
